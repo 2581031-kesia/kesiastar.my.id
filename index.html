@@ -181,4 +181,21 @@
     </div>
   </footer>
 
-    
+    <script>
+    const menuBtn=document.getElementById('menu-btn'),menu=document.getElementById('menu');
+    menuBtn.addEventListener('click',()=>{const open=menu.classList.toggle('hidden')===false;menuBtn.setAttribute('aria-expanded',open);});
+    menu.addEventListener('click',e=>{if(e.target.closest('a')){menu.classList.add('hidden');menuBtn.setAttribute('aria-expanded','false');}});
+    const track=document.getElementById('track'),total=track.children.length;
+    let index=0,timer=null;
+    const autoplay=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function go(n){index=(n+total)%total;track.style.transform='translateX(-'+index*100+'%)';}
+    function stop(){clearInterval(timer);}
+    function start(){stop();if(autoplay)timer=setInterval(()=>go(index+1),5000);}
+    document.getElementById('prev').addEventListener('click',()=>{go(index-1);start();});
+    document.getElementById('next').addEventListener('click',()=>{go(index+1);start();});
+    const hero=document.getElementById('beranda');
+    hero.addEventListener('mouseenter',stop);hero.addEventListener('mouseleave',start);hero.addEventListener('focusin',stop);hero.addEventListener('focusout',start);
+    go(0);start();
+  </script>
+</body>
+</html>
